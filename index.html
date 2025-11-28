@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Generador QR Moderno</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h1>De link a QR en un toque<br><span>Conecta al instante</span></h1>
+
+    <label for="qrName">Nombre del código QR</label>
+    <input type="text" id="qrName" placeholder="Ejemplo: Mi Canal">
+
+    <label for="link">Enlace</label>
+    <input type="text" id="link" placeholder="https://ejemplo.com">
+
+    <label>Color del QR</label>
+    <div class="color-list">
+        <span class="color active" data-color="#000000" style="background:#000" title="Negro"></span>
+        <span class="color" data-color="#1e88ff" style="background:#1e88ff" title="Azul"></span>
+        <span class="color" data-color="#ff5c1e" style="background:#ff5c1e" title="Naranja"></span>
+        <span class="color" data-color="#27ae60" style="background:#27ae60" title="Verde"></span>
+        <span class="color" data-color="#8e44ad" style="background:#8e44ad" title="Morado"></span>
+    </div>
+
+    <button id="generateBtn">Generar Código QR</button>
+
+    <button id="downloadBtn" style="display:none;">Descargar</button>
+
+    <div id="qrContainer">
+        <div id="qrcode" aria-live="polite"></div>
+        <div id="deleteMsg">Haz clic para eliminar ❌</div>
+    </div>
+</div>
+
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <h3>¿En qué formato deseas descargar?</h3>
+        <button class="format-btn" data-type="png">PNG</button>
+        <button class="format-btn" data-type="jpg">JPG</button>
+        <button class="close-modal">Cancelar</button>
+    </div>
+</div>
+
+<div id="confirmModal" class="modal">
+    <div class="modal-content">
+        <h3>¿Deseas eliminar este código QR?</h3>
+        <div style="display:flex; gap:10px; margin-top:12px;">
+            <button id="confirmYes" class="format-btn">Sí, eliminar</button>
+            <button id="confirmNo" class="close-modal" style="background:#777;">No</button>
+        </div>
+    </div>
+</div>
+
+<div id="popup" class="popup" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
